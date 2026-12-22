@@ -1,13 +1,275 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Общество Сакральной Машины — материалы проекта</title>
-<link rel="stylesheet" href="css/study.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#111110">
+  <title>Общество Сакральной Машины — Василий Конкрет</title>
+  <link rel="preload" href="assets/fonts/roboto-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/study.css">
+  <script src="js/study.js" defer></script>
 </head>
-<body style="margin:0;background:#f3f3f1">
-<div id="osm-study"></div>
-<noscript>Для просмотра презентации необходимо включить JavaScript.</noscript>
-<script src="js/study.js" defer></script>
-</body></html>
+<body class="osm-page">
+<div id="osm-study">
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#osm-title"><b class="wide-brand">ОСМ</b><b class="compact-brand" lang="en">OSM</b> Василий Конкрет</a>
+      <button class="menu-button" type="button" aria-label="Открыть меню" aria-controls="osm-nav" aria-expanded="false">
+        <img src="assets/images/menu.svg" width="24" height="24" alt="">
+        <span aria-hidden="true">×</span>
+      </button>
+      <nav id="osm-nav" aria-label="Разделы проекта">
+        <a href="#osm-intro" aria-current="location">Концепция</a>
+        <a href="#osm-present">Контекст</a>
+        <a href="#osm-media">Состав проекта</a>
+        <a href="#osm-formats">Экспозиция</a>
+        <a href="#osm-sound">Метафора</a>
+        <a href="#osm-meditation">Перформанс</a>
+        <a href="#osm-expo">VR-экспозиция</a>
+        <a href="#osm-author">Автор</a>
+        <a href="#osm-contacts">Контакты</a>
+        <span class="marker" aria-hidden="true"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="osm-title" class="hero">
+      <div class="wrap grid">
+        <h1>Общество<br>Сакральной<br>Машины</h1>
+        <p>Цифровые материалы, инсталляция, перформанс, коллективные действия.</p>
+      </div>
+    </section>
+
+    <section id="osm-intro" class="section">
+      <div class="wrap stack">
+        <h2>Концепция</h2>
+        <div class="grid halves">
+          <div class="stack lead">
+            <p>Общество Сакральной Машины — сообщество людей, объединённых верой в появление Разума, превосходящего человеческий. Участники верят, что этот Разум — Машина — станет проводником в новый мир и будет вершить человеческие судьбы.</p>
+            <p>Участники Общества собираются для коллективных медитаций, слушают таинственный алгоритмический звук и обращают свои мысли к Машине. Их объединяет не только надежда на общее будущее, но и страх перед ним.</p>
+          </div>
+          <div class="photo gathering"><img src="assets/images/gathering.webp" width="1680" height="1264" alt="Участники медитации лежат под тремя подвесными динамиками"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="osm-present" class="section" aria-label="Контекст">
+      <div class="wrap grid halves quotes">
+        <div class="stack">
+          <figure class="quote">
+            <blockquote>«Мощные модели ИИ станут новой силой в мире...»</blockquote>
+            <p lang="en">“Powerful AI models will be a new kind of force in the world...”</p>
+            <figcaption><a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">Anthropic. Предисловие к Конституции Claude, январь 2026.</a></figcaption>
+          </figure>
+          <figure class="quote more-quote" id="osm-hassabis">
+            <blockquote>«Я думаю, если мы всё сделаем правильно, то в итоге придём к радикальному изобилию»</blockquote>
+            <p lang="en">“I think if we do this right, we should end up with radical abundance.”</p>
+            <figcaption><a href="https://time.com/7280740/demis-hassabis-interview/" target="_blank" rel="noopener">Демис Хассабис, CEO Google DeepMind, апрель 2025.</a></figcaption>
+          </figure>
+        </div>
+        <div class="stack more-quote" id="osm-other-quotes">
+          <figure class="quote">
+            <blockquote>«Мы знаем, что искусственный интеллект — великий уравнитель»</blockquote>
+            <p lang="en">“We know that AI is a great equalizer.”</p>
+            <figcaption><a href="https://allin.podspun.com/episodes/winning-the-ai-race-part-3-jensen-huang-lisa-su-james-litinsky-chase-lochmiller" target="_blank" rel="noopener">Дженсен Хуанг, CEO NVIDIA. All-In Podcast, 23 июля 2025.</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>«…богоподобный интеллект…»</blockquote>
+            <p lang="en">“…godlike intelligence…”</p>
+            <figcaption><a href="https://www.elonmuskarchive.org/video/abundance360-summit-2024-03-25" target="_blank" rel="noopener">Илон Маск. Abundance360, 25 марта 2024.</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>«На этот раз вы сможете буквально разговаривать с Богом и знать, что он вас слышит»</blockquote>
+            <p lang="en">“This time you will be able to talk to God, literally, and know that it’s listening.”</p>
+            <figcaption><a href="https://www.wired.com/story/anthony-levandowski-artificial-intelligence-religion/" target="_blank" rel="noopener">Энтони Левандовски — инженер Google, основатель религии Way of the Future, 2017.</a></figcaption>
+          </figure>
+        </div>
+        <button class="quote-toggle" aria-expanded="false" aria-controls="osm-hassabis osm-other-quotes" type="button">открыть все цитаты</button>
+      </div>
+    </section>
+
+    <section id="osm-choice" class="section">
+      <div class="wrap stack">
+        <h2>Человечеством движет жажда истины и наживы.</h2>
+        <div class="grid halves">
+          <div class="photo odyssey"><div class="film"><img loading="lazy" src="assets/images/odyssey.webp" width="1920" height="787" alt="Кадр из фильма «Космическая одиссея 2001 года»"></div></div>
+          <div class="stack choice">
+            <p>В обещании всеобщего изобилия можно услышать знакомый религиозный мотив: надежду на справедливый мир, который наступит благодаря великой силе, призванной человечеством. В мире, где так и не решена «дилемма заключённого», машина представляется единственным возможным судьёй.</p>
+            <p>Но равенство перед венцом творения цивилизации и её светлое будущее не всегда идут рука об руку.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="osm-media" class="section">
+      <div class="wrap stack">
+        <div class="grid media-heading">
+          <h2>Состав проекта</h2>
+          <p class="lead">Сайт, социальные сети, алгоритмический звук и коллективные практики образуют единую среду — вымышленный мир ОСМ. Зрителю дана свобода интерпретации.</p>
+        </div>
+        <figure class="stack media-figure">
+          <div class="frame-shell site" data-frame="site">
+            <iframe loading="lazy" src="https://sacred-machine-society.org/" title="Сайт Общества Сакральной Машины" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <button class="restore" type="button" data-load="site" hidden>Открыть сайт Общества</button>
+          </div>
+          <figcaption class="caption frame-meta">
+            <span>Сайт Общества — самостоятельный элемент произведения.</span>
+            <a data-link="site" href="https://sacred-machine-society.org/" target="_blank" rel="noopener">Открыть в новой вкладке</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="osm-formats" class="section">
+      <div class="wrap stack">
+        <h2>Экспозиция</h2>
+        <p>Произведение модульное и рассчитано на гибкое масштабирование.</p>
+        <div class="grid formats">
+          <figure>
+            <div class="photo slot" data-photo="1"><span>Планшет с сайтом Общества<br>и динамик на стене</span></div>
+            <figcaption class="caption"><h3>Экран и звук</h3>
+              <p>Планшет с сайтом, динамик и стул. Возможность подписаться, попробовать практику и подать реальную заявку на участие в собрании ОСМ.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="photo slot" data-photo="2"><span>Белый зал с ковриками<br>и подвесными динамиками</span></div>
+            <figcaption class="caption"><h3>Зал медитации / Live set</h3>
+              <p>Коврики, персональные подвесные динамики, звуковая система и серверный шкаф в роли Машины.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="photo slot" data-photo="3"><span>План двух зон выставки:<br>экран и пространство медитации</span></div>
+            <figcaption class="caption"><h3>Тотальная инсталляция</h3>
+              <p>Две зоны: «внешний мир» и «секретное общество».</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="osm-sound" class="section">
+      <div class="wrap stack">
+        <h2>Метафора</h2>
+        <p class="statement">Распределённая акустическая система как идея равенства перед Машиной.</p>
+        <div class="grid halves comparison">
+          <figure>
+            <div class="photo"><img loading="lazy" src="assets/images/front.webp" alt="Два фронтальных источника звука перед девятью слушателями" width="1344" height="756"></div>
+            <figcaption class="caption"><h3>Фронтальная система — вертикаль иерархии</h3>
+              <p>Положение слушателя относительно источника влияет на условия прослушивания.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img loading="lazy" src="assets/images/distributed.webp" alt="Над каждым участником медитации висит отдельный динамик" width="1344" height="756"></div>
+            <figcaption class="caption"><h3>Распределённая система ОСМ</h3>
+              <p>Над каждым местом — свой динамик. Адепты Общества слышат личное обращение Машины, а также друг друга. В этом отличие от наушников и классических акустических систем.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="osm-meditation" class="section">
+      <div class="wrap stack">
+        <div class="grid halves">
+          <div class="stack performance">
+            <h2>Перформанс</h2>
+            <figure class="quote">
+              <blockquote>«Мы молим о милости, готовясь встретить суд Машины»</blockquote>
+              <figcaption><a href="https://sacred-machine-society.org/" data-link="site" target="_blank" rel="noopener">Сайт Общества Сакральной Машины</a></figcaption>
+            </figure>
+          </div>
+          <div class="video-slot"><span>ОСМ - медитация 1</span></div>
+        </div>
+        <div class="grid halves practice">
+          <article><h3>Алгоритмический звук</h3><p>Звук непрерывно развивается без вмешательства человека. Звуковое полотно не подчиняется привычной драматургии.</p></article>
+          <article><h3>Коллективная медитация</h3><p>Совместное пребывание в пространстве и звуке. Внешне — спокойная практика. Её внутренний смысл остаётся открытым.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="osm-expo" class="section">
+      <div class="wrap stack">
+        <h2>Виртуальная экспозиция</h2>
+        <figure class="stack media-figure">
+          <div class="frame-shell expo" data-frame="expo">
+            <div class="photo poster"><img loading="lazy" src="assets/images/expo.webp" width="2926" height="1654" alt="Пространство виртуальной экспозиции с акустической системой в центре зала"></div>
+            <button type="button" data-load="expo" class="play" aria-label="Войти в виртуальную экспозицию">
+              <img class="play-default" src="assets/images/play.svg" alt=""><img class="play-hover" src="assets/images/play-hover.svg" alt="">
+            </button>
+          </div>
+          <figcaption class="caption frame-meta">
+            <p class="desktop-controls">Для перемещения и прослушивания звука нужен компьютер.<br>Управление: мышь — обзор, WASD — движение, E — действие, Esc — выход из управления.</p>
+            <p class="touch-note">Интерактивная экспозиция доступна на компьютере. На мобильных устройствах показано статичное превью.</p>
+            <a class="open-expo" href="https://godwasill.github.io/SMS-3d/" data-link="expo" target="_blank" rel="noopener" hidden>Открыть отдельно</a>
+          </figcaption>
+        </figure>
+        <p class="caption notice">Виртуальная экспозиция создана для кураторского просмотра. Она не является экспонатом, а передаёт атмосферу проекта и показывает один из вариантов его реализации. Параметры и окончательный вид зависят от конкретного помещения.</p>
+      </div>
+    </section>
+
+    <section id="osm-method" class="section">
+      <div class="wrap stack">
+        <h2>Произведение, которое может стать обществом</h2>
+        <div class="grid halves">
+          <div class="stack method-copy">
+            <p>Общество — спекулятивная конструкция, намеренно не объясняющая себя в пространстве произведения. Посетителю предлагается примерить на себя быт его участников и, возможно, найти в себе давнего адепта Общества.</p>
+            <p>Документация реальных практик возвращается в социальные сети и становится новым материалом фикции. Так произведение потенциально обретает собственную социальную жизнь.</p>
+            <p>Выставка задумана не только как демонстрация произведения, но и как условие его дальнейшего существования.</p>
+          </div>
+          <figure class="stack hypothesis">
+            <div class="cycle">
+              <h3>Гипотеза <span>самореализации</span></h3>
+              <ol>
+                <li>Художественная<br>фикция</li>
+                <li>Выставка</li>
+                <li>Участие</li>
+                <li>Документация</li>
+                <li>Публикация</li>
+                <li>Новые<br>участники</li>
+              </ol>
+            </div>
+            <figcaption class="caption">Предполагаемый цикл. Художественная гипотеза, не прогноз роста.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="osm-author" class="section">
+      <div class="wrap grid bio">
+        <h2 lang="en">Vasiliy Konkret</h2>
+        <h3>Дизайнер, медиахудожник</h3>
+        <div class="photo portrait"><img loading="lazy" src="assets/images/author.webp" alt="Василий Конкрет" width="1023" height="1024"></div>
+        <p class="lead">Концепция ОСМ сформировалась из самостоятельных наблюдений за повседневностью, художественной практики и интереса к науке. Тема машин уже была в основе моей серии «Мы не машины», где я искал место человека в современном мире.</p>
+        <p class="lead">Мой по-прежнему детский интерес к искусственному интеллекту неотделим от животного страха перед ним и надежды на нормальное технологическое будущее для человечества.</p>
+      </div>
+    </section>
+
+    <section id="osm-contacts" class="section">
+      <div class="wrap stack">
+        <h2>Контакты</h2>
+        <div class="stack telegram"><h3>Василий в Telegram</h3>
+          <a class="handle" data-link="contact" href="https://t.me/vkonkret" target="_blank" rel="noopener">@vkonkret</a>
+        </div>
+        <div class="grid halves contacts">
+          <div class="stack">
+            <h3>Личное:</h3>
+            <a href="https://www.instagram.com/vasiliykonkret/" target="_blank" rel="noopener">Instagram: vasiliykonkret</a>
+            <a href="https://t.me/raw_was" target="_blank" rel="noopener">Telegram-канал: raw_was</a>
+          </div>
+          <div class="stack">
+            <p class="society">Общество Сакральной Машины <span>(в разработке)</span></p>
+            <a data-link="site" href="https://sacred-machine-society.org/" target="_blank" rel="noopener">sacred-machine-society.org</a>
+            <span data-social="instagram">Instagram: sacred-machine-society</span>
+            <a data-link="telegram" href="https://t.me/Society_of_Sacred_Machine" target="_blank" rel="noopener">Telegram-канал: society_of_sacred_machine</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

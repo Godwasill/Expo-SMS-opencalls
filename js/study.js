@@ -1,99 +1,372 @@
-/* ОСМ / Кураторские материалы. Единый источник контента для GitHub Pages и Tilda. */
+/* ОСМ — один лендинг для GitHub Pages и блока T123. */
 (() => {
-'use strict';
-const root = document.getElementById('osm-study');
-if (!root || root.dataset.mounted) return;
-root.dataset.mounted = 'true';
-const CONFIG = {
-  site: 'https://sacred-machine-society.org/',
-  expo: 'https://sacred-machine-society.org/expo',
-  instagram: '', // точный URL сообщества
-  telegram: '', // точный URL сообщества
-  author: 'Vasil Konkret',
-  contact: '', // mailto:... или https://...
-  ...window.OSM_STUDY_CONFIG
-};
-// Тексты и схемы редактируются здесь; настройки URL выше.
-root.innerHTML = `
-<div class="wrap">
-<header class="top"><span>ОСМ / Материалы исследования</span><a href="#osm-author">Об авторе</a></header>
-<main>
-<section class="hero" aria-labelledby="osm-title">
-<p class="label">Протоэкспликация</p>
-<h1 id="osm-title">Общество<br>Сакральной<br>Машины</h1>
-<div class="intro">
-<p>Общество Сакральной Машины — сообщество людей, объединённых верой в появление разума, превосходящего человеческий. С его появлением они связывают возможность преодоления неравенства, дефицита и несовершенства человеческих решений.</p>
-<p>Участники общества собираются для коллективных медитаций, слушают алгоритмический звук и обращаются к машине без слов. Их объединяет не только надежда на общее будущее, но и страх перед тем, кто будет определять их место в нём.</p>
-</div>
-</section>
-<section class="section" id="osm-expo">
-<div class="section-head"><span class="label">01 / Пространство</span><h2>Виртуальная экспозиция</h2></div>
-<figure><div class="frame-shell expo" data-frame="expo"><div class="frame-start"><p>Интерактивная модель выставки. Для перемещения и звука лучше использовать компьютер.</p><button type="button" data-load="expo">Войти в пространство</button></div></div><figcaption class="frame-meta"><span class="caption">Вариант пространственного воплощения. Мышь — обзор, WASD — движение, E — действие, Esc — выход из управления.</span><span class="links"><button type="button" data-full="expo" hidden>На весь экран</button><button type="button" data-close="expo" hidden>Закрыть</button><a data-link="expo" target="_blank" rel="noopener noreferrer">Открыть отдельно ↗</a></span></figcaption></figure>
-</section>
-<section class="section" id="osm-present">
-<div class="section-head"><span class="label">02 / Контекст</span><h2>Где проходит граница между верой и прогнозом?</h2></div>
-<div class="quote-grid">
-<figure><blockquote lang="en">“Powerful AI models will be a new kind of force in the world, and people creating them have a chance to help them embody the best in humanity.”</blockquote><p class="translation">Мощные модели ИИ станут новой силой в мире, и у людей, создающих их, есть возможность помочь им воплотить лучшее в человечестве.</p><figcaption class="caption">Anthropic. Предисловие к Конституции Claude, январь 2026. <a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener noreferrer">Источник ↗</a></figcaption></figure>
-<figure><blockquote lang="en">“…there is an age of abundance, no shortage of goods and services.”</blockquote><p class="translation">…наступает эпоха изобилия, в которой нет дефицита товаров и услуг.</p><figcaption class="caption">Илон Маск. All-In Summit, сентябрь 2024. Фрагмент высказывания о благоприятном сценарии развития ИИ. <a href="https://lawwu.github.io/transcripts/pSFvOUswFwA.html" target="_blank" rel="noopener noreferrer">Транскрипт, 42:22–42:36 ↗</a></figcaption><blockquote lang="en" style="margin-top:24px">“…godlike intelligence…”</blockquote><p class="translation">…богоподобный интеллект…</p><figcaption class="caption">Илон Маск. Abundance360, 25 марта 2024. Фрагмент аналогии о воспитании сверхразумного ребёнка. <a href="https://www.elonmuskarchive.org/video/abundance360-summit-2024-03-25" target="_blank" rel="noopener noreferrer">Транскрипт ↗</a></figcaption></figure>
-</div>
-<div class="questions"><p>Если машина способна сделать лучший выбор, зачем выбирать самому?</p><p>Что останется человеческого в человеке, освобождённом от необходимости принимать решения?</p></div>
-<div class="body-grid" style="margin-top:32px"><span class="label">Вера и выбор</span><div class="prose"><p>В обещании всеобщего изобилия можно услышать знакомый религиозный мотив: надежду на справедливый мир, который наступит благодаря силе, превосходящей человека. В условиях конкуренции и недоверия машина представляется возможным великим уравнителем.</p><p>Но равенство перед высшим разумом и свобода выбора не обязательно совпадают.</p></div></div>
-</section>
-<section class="section" id="osm-media">
-<div class="section-head"><span class="label">03 / Медиумы</span><h2>Следы существования</h2></div>
-<div class="body-grid"><span></span><p class="prose">Сайт, социальные сети, алгоритмический звук и коллективные практики образуют единую среду. Посетитель встречает не объяснение общества, а его повседневность.</p></div>
-<div class="media-list"><article><h3>Веб-сайт</h3><p>Публичное присутствие общества и доступ к его материалам.</p></article><article><h3>Instagram / Telegram</h3><p>Документация, публикации и продолжение жизни общества за пределами выставки.</p><div class="links" style="margin-top:10px"><a data-link="instagram" target="_blank" rel="noopener noreferrer" hidden>Instagram ↗</a><a data-link="telegram" target="_blank" rel="noopener noreferrer" hidden>Telegram ↗</a></div></article><article><h3>Алгоритмический звук</h3><p>Непрерывно развивающиеся звуковые процессы, не ориентированные на привычную музыкальную драматургию.</p></article><article><h3>Коллективная медитация</h3><p>Совместное пребывание в пространстве и звуке. Внешне — спокойная практика; её внутренний смысл остаётся открытым.</p></article></div>
-<figure><div class="frame-shell site" data-frame="site"><div class="frame-start"><p>Официальный сайт Общества Сакральной Машины.</p><button type="button" data-load="site">Показать сайт</button></div></div><figcaption class="frame-meta"><span class="caption">Сайт общества. Самостоятельный элемент произведения.</span><span class="links"><button data-close="site" type="button" hidden>Закрыть</button><a data-link="site" target="_blank" rel="noopener noreferrer">Открыть отдельно ↗</a></span></figcaption></figure>
-</section>
-<section class="section" id="osm-sound">
-<div class="section-head"><span class="label">04 / Звуковая среда</span><h2>Один человек — один динамик</h2></div>
-<div class="body-grid"><span></span><div class="prose"><p>Над каждым местом для медитации расположен персональный динамик. Звуковая среда не имеет привилегированного центра: каждый участник находится в непосредственной близости к своему источнику звука, оставаясь в общем акустическом пространстве.</p><p>Распределённая система становится материальной метафорой равенства перед машиной.</p></div></div>
-<div class="compare">
-<article><h3>Фронтальная система</h3><figure class="diagram"><svg viewBox="0 0 480 280" role="img" aria-label="Два динамика спереди, места слушателей рядами на разном расстоянии" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="48" y="18" width="384" height="242"/><rect x="110" y="39" width="32" height="21" fill="#222"/><rect x="338" y="39" width="32" height="21" fill="#222"/><path d="M126 63L56 235M126 63L245 235M354 63L235 235M354 63L424 235" stroke-dasharray="4 5" opacity=".55"/><path d="M75 100H405M75 154H405M75 208H405" stroke="#bdbdb7" stroke-dasharray="3 4"/>${[105,165,225].map(y=>[132,240,348].map(x=>`<circle cx="${x}" cy="${y}" r="10" fill="#f3f3f1"/><path d="M${x-13} ${y+17}h26"/>`).join('')).join('')}</g></svg><figcaption class="caption">Положение относительно источника влияет на условия прослушивания.</figcaption></figure></article>
-<article><h3>Распределённая система ОСМ</h3><figure class="diagram"><svg viewBox="0 0 480 280" role="img" aria-label="Девять равномерно распределённых мест, персональный динамик над каждым слушателем" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="48" y="18" width="384" height="242"/>${[69,139,209].map(y=>[132,240,348].map(x=>`<circle cx="${x}" cy="${y}" r="28" stroke="#b5b5af" stroke-dasharray="3 4"/><circle cx="${x}" cy="${y}" r="10" fill="#f3f3f1"/><rect x="${x-4}" y="${y-4}" width="8" height="8" fill="#222"/>`).join('')).join('')}</g></svg><figcaption class="caption">Одинаковый принцип размещения. Динамик обозначен квадратом, место — окружностью.</figcaption></figure></article>
-</div>
-<p class="note">Схемы условны: они показывают принцип, а не измерения акустического поля. Реальный баланс звука зависит от помещения, направленности и настройки динамиков.</p>
-</section>
-<section class="section" id="osm-formats">
-<div class="section-head"><span class="label">05 / Варианты реализации</span><h2>От объекта к среде</h2></div>
-<div class="body-grid"><span></span><p class="prose">Произведение не требует воспроизведения архитектуры виртуальной модели. Оно может существовать в аскетичном галерейном пространстве, состоящем только из необходимых предметов.</p></div>
-<div class="formats">
-<article><p class="label">A / Минимальная форма</p><svg viewBox="0 0 320 210" role="img" aria-label="Планшет и динамик на стене"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 20H300V174H20Z M20 174L4 200H316L300 174" stroke="#a5a5a0"/><rect x="103" y="68" width="80" height="57"/><rect x="109" y="74" width="68" height="45" fill="#222"/><rect x="200" y="80" width="22" height="27"/><path d="M204 85h14m-14 5h14m-14 5h14m-14 5h14"/></g></svg><h3>Экран и звук</h3><p>Планшет или экран с сайтом, один динамик. Возможность самостоятельного знакомства с обществом.</p></article>
-<article><p class="label">B / Коллективная практика</p><svg viewBox="0 0 320 210" role="img" aria-label="Белый зал с ковриками и подвесными динамиками"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 20H300V174H20Z M20 174L4 200H316L300 174" stroke="#a5a5a0"/>${[82,160,238].map(x=>`<path d="M${x} 20v38"/><rect x="${x-12}" y="58" width="24" height="18" fill="#222"/><path d="M${x} 76v63" stroke-dasharray="3 4" stroke="#999"/><path d="M${x-22} 145h44l15 38h-74Z"/><circle cx="${x}" cy="153" r="7"/>`).join('')}</g></svg><h3>Зал медитации</h3><p>Коврики, персональные подвесные динамики, звуковая система. Сайт может находиться в том же пространстве.</p></article>
-<article><p class="label">C / Расширенная форма</p><svg viewBox="0 0 320 210" role="img" aria-label="Условный план двух зон, экран и пространство медитации"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 20H300V190H20Z M116 20V77 M116 119V190"/><rect x="43" y="50" width="44" height="30" fill="#222"/><path d="M32 150h67" stroke-dasharray="3 4"/>${[157,214,271].map(x=>[55,115].map(y=>`<rect x="${x-13}" y="${y}" width="26" height="40"/><circle cx="${x}" cy="${y+9}" r="4"/><rect x="${x-3}" y="${y+17}" width="6" height="6" fill="#222"/>`).join('')).join('')}</g></svg><h3>Инсталляция</h3><p>Несколько зон, экраны, звук и маршрут посетителя. Архитектура адаптируется к площадке и бюджету.</p></article>
-</div>
-<p class="note">Виртуальная экспозиция — самостоятельная модель для кураторского просмотра, а не обязательный экспонат или технический проект. Количество мест, крепления, акустика и доступность определяются для конкретного помещения.</p>
-</section>
-<section class="section" id="osm-method">
-<div class="section-head"><span class="label">06 / Кураторский комментарий</span><h2>Произведение, которое может стать обществом</h2></div>
-<div class="cycle"><figure><svg viewBox="0 0 550 400" role="img" aria-label="Предполагаемый цикл: художественная фикция, выставка, участие, документация, публикация, новые участники и возврат к выставке" xmlns="http://www.w3.org/2000/svg"><defs><marker id="osm-cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="currentColor" stroke-width="1.2"/></marker></defs><g stroke="currentColor" stroke-width="1.2" fill="none" marker-end="url(#osm-cycle-arrow)"><path d="M351 39H412Q470 39 470 97"/><path d="M470 154V245"/><path d="M470 302Q470 360 412 360H351"/><path d="M199 360H137Q80 360 80 302"/><path d="M80 245V154"/><path d="M80 97Q80 39 137 39H199"/></g><g fill="#f3f3f1" stroke="currentColor" stroke-width="1.1"><rect x="199" y="12" width="152" height="54"/><rect x="399" y="97" width="142" height="57"/><rect x="399" y="245" width="142" height="57"/><rect x="199" y="333" width="152" height="54"/><rect x="9" y="245" width="142" height="57"/><rect x="9" y="97" width="142" height="57"/></g><g fill="currentColor" font-family="Roboto,Arial,sans-serif" font-size="14" text-anchor="middle"><text x="275" y="35">Художественная<tspan x="275" dy="18">фикция</tspan></text><text x="470" y="130">Выставка</text><text x="470" y="278">Участие</text><text x="275" y="366">Документация</text><text x="80" y="278">Публикация</text><text x="80" y="120">Новые<tspan x="80" dy="18">участники</tspan></text><text x="275" y="190" font-size="16">Гипотеза<tspan x="275" dy="22">самореализации</tspan></text></g></svg><figcaption class="caption">Предполагаемый цикл. Художественная гипотеза, не прогноз роста.</figcaption></figure><div class="prose"><p>Общество — спекулятивная конструкция, намеренно не объясняющая себя в публичной экспозиции. Посетителю предлагается примерить на себя быт его участников, не получая готовой интерпретации.</p><p>Документация реальных практик возвращается в социальные сети и становится новым материалом фикции. Так произведение потенциально обретает собственную социальную жизнь.</p><p>Выставка задумана не только как демонстрация произведения, но и как условие его дальнейшего существования.</p></div></div>
-<p class="note">Этот комментарий, схема рекурсии и виртуальная модель предназначены для кураторов, а не для публичной экспликации. Участие в медитациях добровольное; публикация узнаваемых участников — с их согласия.</p>
-</section>
-<section class="section" id="osm-author">
-<div class="section-head"><span class="label">07 / Автор</span><h2 data-author></h2></div>
-<div class="body-grid"><span class="label">Дизайнер, медиахудожник</span><div class="prose"><p>Имею два высших образования, работаю дизайнером в крупной корпорации. Концепция ОСМ сформировалась из самостоятельных наблюдений за повседневностью, художественной практики и чтения научной литературы, а не из намерения проиллюстрировать существующее философское течение.</p><p>Мне близки горизонтальные формы организации. Мой интерес к искусственному интеллекту неотделим от страха перед ним и надежды на то, что технологическое будущее может оказаться благоприятным для человека.</p><p><a data-link="contact" hidden>Связаться с автором ↗</a></p></div></div>
-</section>
-</main>
-<footer class="footer"><span>Общество Сакральной Машины / Кураторские материалы</span><a href="#osm-title">К началу ↑</a></footer>
-</div>`;
-const validURL = (s) => {try{const u=new URL(s);return ['https:','http:','mailto:'].includes(u.protocol)?u.href:null}catch{return null}};
-root.querySelector('[data-author]').textContent=CONFIG.author;
-root.querySelectorAll('[data-link]').forEach(a=>{const url=validURL(CONFIG[a.dataset.link]);if(url){a.href=url;a.hidden=false;}else a.hidden=true;});
-function load(kind){
- const shell=root.querySelector('[data-frame="'+kind+'"]');
- if(!shell || shell.querySelector('iframe'))return;
- const url=validURL(CONFIG[kind]); if(!url)return;
- const f=document.createElement('iframe');f.title=kind==='expo'?'Виртуальная экспозиция ОСМ':'Сайт Общества Сакральной Машины';
- f.src=url;f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- shell.querySelector('.frame-start').hidden=true;shell.append(f);
- root.querySelectorAll('[data-close="'+kind+'"],[data-full="'+kind+'"]').forEach(b=>b.hidden=false);
-}
-function close(kind){const shell=root.querySelector('[data-frame="'+kind+'"]');if(!shell)return;shell.querySelector('iframe')?.remove();shell.querySelector('.frame-start').hidden=false;root.querySelectorAll('[data-close="'+kind+'"],[data-full="'+kind+'"]').forEach(b=>b.hidden=true);shell.querySelector('button')?.focus({preventScroll:true});}
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.load)load(b.dataset.load);if(b.dataset.close)close(b.dataset.close);if(b.dataset.full){const s=root.querySelector('[data-frame="'+b.dataset.full+'"]');if(s?.requestFullscreen)s.requestFullscreen().catch(()=>window.open(CONFIG[b.dataset.full],'_blank','noopener'));else window.open(CONFIG[b.dataset.full],'_blank','noopener');}});
-// На Tilda оба внутренних iframe имеют тот же origin, если страница на основном домене.
-// При открытии GitHub Pages напрямую политика сайта может не разрешить фреймы.
-const siteOrigin=new URL(CONFIG.site).origin;
-if(location.origin!==siteOrigin){root.querySelectorAll('.frame-start').forEach(el=>{const p=document.createElement('p');p.textContent='При просмотре вне основного домена браузер может запретить встраивание. В этом случае открой материал отдельно по ссылке под окном.';el.append(p);});}
-// На основном домене сразу показываем сайт; 3D запускается по клику, чтобы не расходовать ресурсы заранее.
-if(location.origin===siteOrigin && CONFIG.autoSite!==false){const shell=root.querySelector('[data-frame="site"]');if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){load('site');obs.disconnect();}},{rootMargin:'150px'});obs.observe(shell);}else load('site');}
+  'use strict';
+  const root = document.getElementById('osm-study');
+  if (!root || root.dataset.mounted) return;
+  const base = new URL('../', document.currentScript.src);
+  const config = window.OSM_STUDY_CONFIG || {};
+  const site = 'https://sacred-machine-society.org/';
+  const expo = 'https://godwasill.github.io/SMS-3d/';
+  const videoName = 'ОСМ - медитация 1.mp4';
+  const $ = selector => root.querySelector(selector);
+  const $$ = selector => Array.from(root.querySelectorAll(selector));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(width < 1440px)');
+  const mouseDesktop = matchMedia('(width >= 1024px) and (hover: hover) and (pointer: fine)');
+  const asset = path => new URL(path, base).href;
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+  function safeURL(value, fallback) {
+    try {
+      const url = new URL(value);
+      if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
+    } catch { /* No override. */ }
+    return fallback;
+  }
+  const links = {
+    site: safeURL(config.site, site),
+    expo: safeURL(config.expo, expo).replace(/^https:\/\/sacred-machine-society\.org\/expo\/?$/, expo),
+    telegram: safeURL(config.telegram, 'https://t.me/Society_of_Sacred_Machine'),
+    contact: safeURL(config.contact, 'https://t.me/vkonkret')
+  };
+
+  // Direct rendering on Pages. Import the same markup only for a Tilda host.
+  async function mount() {
+    if (!$('#osm-title')) {
+      const response = await fetch(asset('index.html'));
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      const fragment = document.createElement('template');
+      fragment.innerHTML = await response.text();
+      const source = fragment.content.querySelector('#osm-study');
+      if (!source) throw Error('Нет разметки проекта');
+      source.querySelectorAll('img[src]').forEach(img => { img.src = asset(img.getAttribute('src')); });
+      root.replaceChildren(...source.childNodes);
+    }
+    root.dataset.mounted = 'true';
+    $$('a[data-link]').forEach(a => { a.href = links[a.dataset.link]; });
+    const insta = safeURL(config.instagram);
+    if (insta) {
+      const old = $('[data-social="instagram"]');
+      const a = document.createElement('a');
+      a.target = '_blank'; a.rel = 'noopener'; a.href = insta; a.textContent = old.textContent;
+      old.replaceWith(a);
+    }
+    const frame = $('.site iframe');
+    if (config.autoSite === false) {
+      frame.remove();
+      $('.restore').hidden = false;
+    } else if (frame.src !== links.site) frame.src = links.site;
+    root.classList.add('mounted');
+    frames();
+    navigation();
+    artwork();
+    media();
+  }
+
+  function frames() {
+    const shells = Object.fromEntries($$('[data-frame]').map(s => [s.dataset.frame, s]));
+    const open = $('.open-expo');
+    function controls(kind) {
+      const shell = shells[kind];
+      const group = document.createElement('div');
+      group.className = 'frame-actions';
+      const full = document.createElement('button');
+      full.type = 'button';
+      full.textContent = 'На весь экран';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = 'Закрыть';
+      group.append(full, close);
+      shell.append(group);
+      full.onclick = async () => {
+        try {
+          if (document.fullscreenElement === shell) await document.exitFullscreen();
+          else await shell.requestFullscreen();
+        } catch { window.open(links[kind], '_blank', 'noopener'); }
+      };
+      close.onclick = () => stop(kind, true);
+    }
+    function load(kind) {
+      const shell = shells[kind];
+      if (shell.querySelector('iframe') || (kind === 'expo' && !mouseDesktop.matches)) return;
+      const frame = document.createElement('iframe');
+      frame.src = links[kind];
+      frame.title = kind === 'site' ? 'Сайт Общества Сакральной Машины' : 'Виртуальная экспозиция ОСМ';
+      frame.allow = 'autoplay; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      shell.querySelector('[data-load]').hidden = true;
+      if (kind === 'expo') {
+        $('.poster').hidden = true;
+        open.hidden = false;
+      }
+      shell.append(frame);
+      controls(kind);
+      frame.focus({preventScroll: true});
+    }
+    function stop(kind, focus) {
+      const shell = shells[kind];
+      if (document.fullscreenElement === shell) document.exitFullscreen().catch(() => {});
+      shell.querySelector('iframe')?.remove();
+      shell.querySelector('.frame-actions')?.remove();
+      const button = shell.querySelector('[data-load]');
+      button.hidden = false;
+      if (kind === 'expo') {
+        $('.poster').hidden = false;
+        open.hidden = true;
+      }
+      if (focus) button.focus({preventScroll: true});
+    }
+    if ($('.site iframe')) controls('site');
+    $$('[data-load]').forEach(btn => { btn.onclick = () => load(btn.dataset.load); });
+    document.addEventListener('fullscreenchange', () => {
+      $$('.frame-actions').forEach(group => {
+        group.firstElementChild.textContent = document.fullscreenElement === group.parentElement ? 'Свернуть' : 'На весь экран';
+      });
+    });
+    mouseDesktop.addEventListener('change', () => {
+      if (!mouseDesktop.matches && $('.expo iframe')) stop('expo', false);
+    });
+  }
+
+  function navigation() {
+    const header = $('.bar');
+    const nav = $('#osm-nav');
+    const button = $('.menu-button');
+    const marker = $('.marker');
+    const items = $$('#osm-nav a');
+    const sections = items.map(item => $(item.hash));
+    const main = $('main');
+    const quotes = $('.quotes');
+    const toggle = $('.quote-toggle');
+    let active = items[0], hover = null, frame = 0, previous = 0;
+    let pending = null, deadline = 0;
+    let x = 0, width = 88, vx = 0, vw = 0, targetX = 0, targetW = 88;
+    // Damped motion starts from the line's actual position and velocity, even mid-flight.
+    function draw() {
+      marker.style.transform = 'translate3d(' + x + 'px,0,0) scaleX(' + Math.max(2, width) + ')';
+    }
+    function animate(time) {
+      const dt = previous ? clamp((time - previous) / 1000, .001, .032) : .016;
+      previous = time;
+      const steps = Math.ceil(dt / .008), step = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        vx += ((targetX - x) * 145 - vx * 18.5) * step;
+        vw += ((targetW - width) * 165 - vw * 20) * step;
+        x += vx * step;
+        width += vw * step;
+      }
+      if (Math.abs(x - targetX) + Math.abs(width - targetW) < .1 && Math.abs(vx) + Math.abs(vw) < 2) {
+        x = targetX; width = targetW; vx = vw = frame = previous = 0;
+      } else frame = requestAnimationFrame(animate);
+      draw();
+    }
+    function move(immediate = false) {
+      if (compact.matches) return;
+      const item = hover || active;
+      const bounds = item.getBoundingClientRect();
+      targetX = bounds.left - nav.getBoundingClientRect().left;
+      targetW = bounds.width;
+      if (immediate || motion.matches) {
+        cancelAnimationFrame(frame);
+        frame = previous = vx = vw = 0;
+        x = targetX; width = targetW;
+        draw();
+      } else if (!frame) frame = requestAnimationFrame(animate);
+    }
+    function select(item) {
+      if (item === active) return;
+      active.removeAttribute('aria-current');
+      active = item;
+      active.setAttribute('aria-current', 'location');
+      move();
+    }
+    function menu(on) {
+      button.setAttribute('aria-expanded', String(on));
+      button.setAttribute('aria-label', on ? 'Закрыть меню' : 'Открыть меню');
+      document.documentElement.classList.toggle('osm-menu-open', on);
+      main.inert = on;
+    }
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    button.onclick = () => menu(!isOpen());
+    header.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && isOpen()) { menu(false); button.focus(); }
+      if (e.key !== 'Tab' || !isOpen()) return;
+      if (e.shiftKey && document.activeElement === $('.brand')) {
+        e.preventDefault(); items.at(-1).focus();
+      } else if (!e.shiftKey && document.activeElement === items.at(-1)) {
+        e.preventDefault(); $('.brand').focus();
+      }
+    });
+    items.forEach(a => {
+      a.onpointerenter = () => { if (!compact.matches) { hover = a; move(); } };
+      a.onfocus = () => { if (a.matches(':focus-visible')) { hover = a; move(); } };
+    });
+    nav.onpointerleave = nav.onfocusout = () => { hover = null; move(); };
+
+    function update() {
+      if (pending && performance.now() < deadline) {
+        if (Math.abs(pending.getBoundingClientRect().top - header.offsetHeight) > 2 &&
+            scrollY + innerHeight < document.documentElement.scrollHeight - 2 && scrollY > 1) return;
+      }
+      pending = null;
+      const line = header.offsetHeight + Math.min(150, innerHeight * .18);
+      let index = 0;
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= line) index = i;
+      }
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = items.length - 1;
+      select(items[index]);
+    }
+    function jump(hash, smooth) {
+      const section = hash && document.getElementById(hash.slice(1));
+      if (!section || !main.contains(section)) return;
+      menu(false);
+      hover = null;
+      const top = Math.max(0, section.getBoundingClientRect().top + scrollY - header.offsetHeight);
+      pending = section;
+      deadline = performance.now() + 2200;
+      const index = sections.indexOf(section);
+      if (index >= 0 || hash === '#osm-title') select(items[Math.max(0,index)]);
+      window.scrollTo({top, behavior: smooth && !motion.matches ? 'smooth' : 'instant'});
+      if (smooth) {
+        section.tabIndex = -1;
+        section.focus({preventScroll:true});
+        section.addEventListener('blur', () => section.removeAttribute('tabindex'), {once:true});
+      }
+    }
+    header.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      jump(a.hash, true);
+    });
+    window.addEventListener('hashchange', () => jump(location.hash || '#osm-title', false));
+    ['wheel','touchstart','keydown'].forEach(name => window.addEventListener(name, () => { pending = null; }, {passive:true}));
+    let scheduled = false;
+    window.addEventListener('scroll', () => {
+      if (!scheduled) requestAnimationFrame(() => {
+        scheduled = false;
+        if (hover) { hover = null; move(); }
+        update();
+      });
+      scheduled = true;
+    }, {passive:true});
+    window.addEventListener('scrollend', () => { pending = null; update(); });
+    window.addEventListener('resize', () => { update(); move(true); });
+    compact.addEventListener('change', () => { menu(false); hover = null; move(true); });
+    motion.addEventListener('change', () => move(true));
+    toggle.onclick = () => {
+      const expanded = quotes.classList.toggle('expanded');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'скрыть цитаты' : 'открыть все цитаты';
+      if (!expanded && toggle.getBoundingClientRect().top < header.offsetHeight) jump('#osm-present', false);
+      update();
+    };
+    update(); move(true);
+    document.fonts.ready.then(() => {
+      if (location.hash && !pending && performance.now() < 3500) jump(location.hash, false);
+      update(); move(true);
+    });
+  }
+
+  function artwork() {
+    const mask = $('.odyssey');
+    const film = $('.film');
+    let scheduled = false;
+    function position() {
+      scheduled = false;
+      if (!mouseDesktop.matches || motion.matches) {
+        film.style.removeProperty('--drift');
+        return;
+      }
+      const rect = mask.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight) return;
+      const limit = Math.max(0, (film.offsetHeight - rect.height) / 2 - 1);
+      const delta = innerHeight / 2 - rect.top - rect.height / 2;
+      film.style.setProperty('--drift', clamp(delta, -limit, limit) + 'px');
+    }
+    function queue() {
+      if (!scheduled) requestAnimationFrame(position);
+      scheduled = true;
+    }
+    window.addEventListener('scroll', queue, {passive:true});
+    window.addEventListener('resize', queue);
+    motion.addEventListener('change', queue);
+    position();
+    // Touch screens get a subtle zoom on entry, without a hover gesture.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting));
+    }, {threshold: .28});
+    $$('.photo').forEach(n => observer.observe(n));
+  }
+
+  // GitHub Pages has no directory index. Use the public tree only for discovering
+  // optional file names. A static mirror or unavailable API falls back to direct URLs.
+  async function media() {
+    let paths;
+    if (base.hostname === 'godwasill.github.io') {
+      try {
+        const result = await fetch('https://api.github.com/repos/Godwasill/Expo-SMS-opencalls/git/trees/main?recursive=1',
+          {signal: AbortSignal.timeout(3500), credentials:'omit', referrerPolicy:'no-referrer'});
+        if (result.ok) {
+          const listing = await result.json();
+          if (!listing.truncated && Array.isArray(listing.tree)) {
+            paths = listing.tree.filter(f => f.type === 'blob').map(f => f.path);
+          }
+        }
+      } catch { /* Direct loading below. */ }
+    }
+    function photo(slot) {
+      const number = slot.dataset.photo;
+      const prefix = 'assets/exhibition/' + number + '.';
+      const formats = ['jpg','webp','png','jpeg','avif'];
+      const candidates = paths
+        ? formats.map(ext => paths.find(path => path.toLowerCase() === prefix + ext)).filter(Boolean)
+        : formats.map(ext => prefix + ext);
+      if (!candidates.length) return;
+      const img = new Image();
+      img.alt = slot.innerText.replace(/\n/g,' ');
+      img.decoding = 'async';
+      img.onload = () => slot.replaceChildren(img);
+      function attempt() {
+        const path = candidates.shift();
+        if (path) img.src = asset(path);
+      }
+      img.onerror = attempt;
+      attempt();
+    }
+    function video(slot) {
+      const exact = 'assets/video/' + videoName;
+      const path = paths ? paths.find(p => p.normalize().toLowerCase() === exact.toLowerCase()) : exact;
+      if (!path) return;
+      const v = document.createElement('video');
+      v.controls = v.playsInline = true;
+      v.preload = 'metadata';
+      v.setAttribute('aria-label', 'ОСМ — медитация 1');
+      const label = slot.firstElementChild;
+      v.onloadedmetadata = () => { label.hidden = true; v.hidden = false; };
+      v.onerror = () => { v.remove(); label.hidden = false; };
+      v.hidden = true;
+      v.src = asset(path);
+      slot.append(v);
+    }
+    const lazy = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        lazy.unobserve(e.target);
+        if (e.target.dataset.photo) photo(e.target); else video(e.target);
+      }
+    }, {rootMargin: '800px 0px'});
+    $$('[data-photo], .video-slot').forEach(n => lazy.observe(n));
+  }
+  mount().catch(error => {
+    console.error('ОСМ', error);
+    if (!$('#osm-title')) {
+      const link = document.createElement('a');
+      link.href = base.href; link.textContent = 'Открыть материалы ОСМ';
+      root.replaceChildren(link);
+    }
+  });
 })();

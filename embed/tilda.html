@@ -1,20 +1,23 @@
-<!-- Tilda / T123. Вставить целиком на отдельную страницу того же домена. -->
-<div id="osm-study" style="min-height:160px;background:#f3f3f1"><p style="padding:24px;font:16px Arial,sans-serif">Загрузка материалов ОСМ…</p></div>
+<!-- Для отдельной страницы Tilda. Блок T123. -->
+<div id="osm-study"><p>Загрузка материалов ОСМ…</p></div>
 <script>
-(function(){
-  // Замени адрес на фактический URL GitHub Pages (со слешем в конце).
-  var base = 'https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/';
+(function () {
+  var base = 'https://godwasill.github.io/Expo-SMS-opencalls/';
   var root = document.getElementById('osm-study');
   if (!root || root.dataset.loader) return;
-  root.dataset.loader='1';
-  window.OSM_STUDY_CONFIG = {
-    site:'https://sacred-machine-society.org/',
-    expo:'https://sacred-machine-society.org/expo'
-    // instagram:'https://...', telegram:'https://...', contact:'mailto:...'
+  root.dataset.loader = '1';
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = base + 'css/study.css';
+  document.head.appendChild(css);
+  var js = document.createElement('script');
+  js.src = base + 'js/study.js';
+  js.onerror = function () {
+    var link = document.createElement('a');
+    link.href = base;
+    link.textContent = 'Открыть материалы ОСМ';
+    root.replaceChildren(link);
   };
-  var css=document.createElement('link'); css.rel='stylesheet'; css.href=base+'css/study.css'; document.head.appendChild(css);
-  var js=document.createElement('script'); js.src=base+'js/study.js'; js.async=true;
-  js.onerror=function(){root.textContent='Не удалось загрузить презентацию. Проверь URL GitHub Pages.';};
   document.head.appendChild(js);
 })();
 </script>
