@@ -27,6 +27,7 @@
     site: safeURL(config.site, site),
     expo: safeURL(config.expo, expo).replace(/^https:\/\/sacred-machine-society\.org\/expo\/?$/, expo),
     telegram: safeURL(config.telegram, 'https://t.me/Society_of_Sacred_Machine'),
+    instagram: safeURL(config.instagram, 'https://www.instagram.com/sacred_machine_society'),
     contact: safeURL(config.contact, 'https://t.me/vkonkret')
   };
 
@@ -44,13 +45,6 @@
     }
     root.dataset.mounted = 'true';
     $$('a[data-link]').forEach(a => { a.href = links[a.dataset.link]; });
-    const insta = safeURL(config.instagram);
-    if (insta) {
-      const old = $('[data-social="instagram"]');
-      const a = document.createElement('a');
-      a.target = '_blank'; a.rel = 'noopener'; a.href = insta; a.textContent = old.textContent;
-      old.replaceWith(a);
-    }
     const frame = $('.site iframe');
     if (config.autoSite === false) {
       frame.remove();
@@ -204,9 +198,10 @@
     });
     nav.onpointerleave = nav.onfocusout = () => { hover = null; move(); };
 
+    const anchorInset = section => parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
     function update() {
       if (pending && performance.now() < deadline) {
-        if (Math.abs(pending.getBoundingClientRect().top - header.offsetHeight) > 2 &&
+        if (Math.abs(pending.getBoundingClientRect().top - anchorInset(pending)) > 2 &&
             scrollY + innerHeight < document.documentElement.scrollHeight - 2 && scrollY > 1) return;
       }
       pending = null;
@@ -223,7 +218,7 @@
       if (!section || !main.contains(section)) return;
       menu(false);
       hover = null;
-      const top = Math.max(0, section.getBoundingClientRect().top + scrollY - header.offsetHeight);
+      const top = Math.max(0, section.getBoundingClientRect().top + scrollY - anchorInset(section));
       pending = section;
       deadline = performance.now() + 2200;
       const index = sections.indexOf(section);
@@ -274,18 +269,21 @@
   function artwork() {
     const mask = $('.odyssey');
     const film = $('.film');
+    const bar = $('.bar');
     let scheduled = false;
     function position() {
       scheduled = false;
-      if (!mouseDesktop.matches || motion.matches) {
+      if (motion.matches) {
         film.style.removeProperty('--drift');
         return;
       }
       const rect = mask.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > innerHeight) return;
-      const limit = Math.max(0, (film.offsetHeight - rect.height) / 2 - 1);
-      const delta = innerHeight / 2 - rect.top - rect.height / 2;
-      film.style.setProperty('--drift', clamp(delta, -limit, limit) + 'px');
+      const top = bar.offsetHeight;
+      if (rect.bottom <= top || rect.top >= innerHeight) return;
+      // Use the full visible pass, from the first pixel up to the fixed header.
+      const progress = (innerHeight - rect.top) / (innerHeight - top + rect.height);
+      const travel = Math.max(0, film.offsetHeight - rect.height - 2);
+      film.style.setProperty('--drift', (progress - .5) * travel + 'px');
     }
     function queue() {
       if (!scheduled) requestAnimationFrame(position);
@@ -294,12 +292,17 @@
     window.addEventListener('scroll', queue, {passive:true});
     window.addEventListener('resize', queue);
     motion.addEventListener('change', queue);
+    new ResizeObserver(queue).observe($('main'));
     position();
-    // Touch screens get a subtle zoom on entry, without a hover gesture.
+    // Late-loading photographs start their zoom only once they can be seen.
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting));
-    }, {threshold: .28});
-    $$('.photo').forEach(n => observer.observe(n));
+    }, {rootMargin: '-' + bar.offsetHeight + 'px 0px 0px'});
+    $$('.photo').forEach(node => {
+      const img = node.querySelector('img');
+      if (img && !img.complete) img.addEventListener('load', () => observer.observe(node), {once: true});
+      else observer.observe(node);
+    });
   }
 
   // GitHub Pages has no directory index. Use the public tree only for discovering

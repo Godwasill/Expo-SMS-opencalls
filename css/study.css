@@ -24,6 +24,8 @@ html.osm-menu-open { overflow: hidden; }
   --gap: 24px;
   --cols: 12;
   --header: 60px;
+  --section-pad: clamp(52px, 5vw, 72px);
+  --footer-top: max(var(--section-pad), var(--header) + 12px);
   --section-gap: 44px;
   --zoom: cubic-bezier(.22,.68,.21,1);
   width: 100%;
@@ -68,48 +70,53 @@ html.osm-menu-open { overflow: hidden; }
   transform-origin: left; transform: scaleX(88); pointer-events: none; will-change: transform;
 }
 #osm-study section { scroll-margin-top: var(--header); }
-#osm-study .hero { background: var(--ink); color: white; padding: 144px 0 98px; min-height: 728px; display: flex; align-items: center; }
+#osm-study .hero, #osm-study #osm-contacts {
+  min-height: 100vh; min-height: 100dvh; scroll-margin-top: 0; display: flex;
+}
+#osm-study .hero { background: var(--ink); color: white; padding: var(--header) 0 0; align-items: center; }
 #osm-study .hero .grid { align-items: end; }
 #osm-study h1, #osm-study .handle { font-weight: 800; font-size: 168px; line-height: .916667; letter-spacing: -.033em; }
-#osm-study h1 { grid-column: span 9; }
+#osm-study h1 { grid-column: span 9; font-size: min(168px, 28dvh); }
 #osm-study .hero p { grid-column: span 3; padding-bottom: 12px; }
 #osm-study h2 { font-size: 64px; font-weight: 700; line-height: 1.125; letter-spacing: -.028em; }
 #osm-study h3, #osm-study .contacts { font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; }
 #osm-study .lead { font-size: 26px; line-height: 1.2; letter-spacing: -.015em; gap: 28px; }
 #osm-study .caption, #osm-study .quote figcaption { font-size: 20px; line-height: 1.3; letter-spacing: -.006em; }
-#osm-study .section { padding-block: var(--top,76px) var(--bottom,80px); }
-#osm-study #osm-intro { --top: 60px; --bottom: 76px; }
-#osm-study #osm-present { --bottom: 108px; }
-#osm-study #osm-choice { --top: 92px; --bottom: 184px; --section-gap: 48px; }
-#osm-study #osm-media { --top: 104px; --section-gap: 48px; background: var(--paper); }
-#osm-study #osm-formats { --top: 80px; background: var(--paper); }
-#osm-study #osm-meditation { --top: 80px; --bottom: 68px; --section-gap: 48px; }
-#osm-study #osm-expo { --bottom: 88px; }
-#osm-study #osm-method { --top: 80px; --bottom: 84px; --section-gap: 48px; }
-#osm-study #osm-author { --top: 84px; --bottom: 116px; }
-#osm-study #osm-contacts { --top: 88px; --bottom: 112px; --section-gap: 64px; background: var(--paper); }
+#osm-study .section { padding-block: var(--section-pad); }
+#osm-study #osm-media, #osm-study #osm-formats, #osm-study #osm-contacts { background: var(--paper); }
+/* Keep the same gap across the last boundary while clearing the fixed bar. */
+#osm-study #osm-author { padding-bottom: calc(2 * var(--section-pad) - var(--footer-top)); }
+#osm-study #osm-contacts {
+  padding-block: var(--footer-top) min(var(--section-pad), 6dvh);
+  --section-gap: clamp(16px, 4dvh, 64px);
+}
+#osm-study #osm-contacts > .wrap { justify-content: space-between; }
 
 #osm-study .photo { overflow: hidden; position: relative; background: #dadad7; }
-#osm-study .photo img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 1.8s var(--zoom);
+#osm-study .photo img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes osm-photo-in {
+  from { transform: scale(1); }
+  to { transform: scale(1.055); }
 }
-@media (hover: hover) and (pointer: fine) {
-  #osm-study .photo:hover img, #osm-study .expo:hover .poster img { transform: scale(1.055); }
+@media (prefers-reduced-motion: no-preference) {
+  #osm-study .photo.in-view img { animation: osm-photo-in 3.4s var(--zoom) both; }
 }
 #osm-study .gathering { align-self: stretch; min-height: 338px; }
 #osm-study .gathering img, #osm-study .film, #osm-study .portrait img { position: absolute; inset: 0; }
+#osm-study .quotes > .stack { align-self: stretch; justify-content: space-between; }
 #osm-study .quote { display: flex; flex-direction: column; gap: 16px; }
 #osm-study .quote figcaption, #osm-study .hypothesis figcaption { color: var(--muted); }
 #osm-study blockquote, #osm-study .statement {
   font-size: 34px; line-height: 1.17647; font-weight: 500; letter-spacing: -.026em;
 }
 #osm-study #osm-choice h2 { font-size: 80px; line-height: 1.05; letter-spacing: -.03em; }
-#osm-study .choice { gap: 20px; padding-bottom: 10px; }
-/* The film stays still behind a moving crop. The independent image layer handles zoom. */
-#osm-study .odyssey { align-self: stretch; min-height: 180px; background: #241014; }
-#osm-study .film { height: max(100%, 40.74cqw); top: 50%; transform: translateY(calc(-50% + var(--drift, 0px))); }
-#osm-study .odyssey { container-type: inline-size; }
+#osm-study .choice { gap: 20px; }
+/* Extra height lets the film travel more slowly than its crop, independently of zoom. */
+#osm-study .odyssey { align-self: stretch; min-height: 180px; background: #241014; container-type: inline-size; }
+#osm-study .film {
+  height: calc(100% + min(24cqw, 18svh));
+  top: 50%; transform: translateY(calc(-50% + var(--drift, 0px)));
+}
 #osm-study .media-heading > * { grid-column: span 5; }
 #osm-study .media-heading p { padding-top: 14px; }
 #osm-study .media-figure { gap: 20px; }
@@ -118,7 +125,8 @@ html.osm-menu-open { overflow: hidden; }
 #osm-study .frame-shell { position: relative; display: grid; place-items: center; overflow: hidden; background: #dadad7; }
 #osm-study .frame-shell iframe, #osm-study .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
 #osm-study .site { height: clamp(510px, 49vw, 700px); }
-#osm-study .site iframe { background: white; }
+#osm-study .site iframe { min-width: 100%; max-width: none; background: white; }
+#osm-study .swipe-hint { display: none; }
 #osm-study .frame-shell .restore { border: 1px solid; border-radius: 50px; padding: 10px 18px; }
 #osm-study .frame-actions {
   position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; gap: 4px;
@@ -216,13 +224,12 @@ html.osm-menu-open { overflow: hidden; }
   #osm-study .menu-button[aria-expanded="true"] + nav { display: flex; }
   #osm-nav a { flex: 0 0 44px; }
   #osm-nav a:first-child { margin-top: auto; }
-  #osm-study .hero { padding: 10vw 0 7vw; min-height: max(50.56vw, 540px); }
-  #osm-study h1, #osm-study .handle { font-size: 11.55vw; }
+  #osm-study h1 { font-size: min(11.55vw, 28dvh); }
+  #osm-study .handle { font-size: 11.55vw; }
   #osm-study h2 { font-size: clamp(44px,4.45vw,64px); }
   #osm-study h3, #osm-study .contacts { font-size: clamp(23px,2.085vw,30px); }
   #osm-study .lead { font-size: clamp(22px,1.81vw,26px); gap: 24px; }
   #osm-study .caption, #osm-study .quote figcaption { font-size: clamp(17px,1.4vw,20px); }
-  #osm-study .section { padding-block: min(var(--top,76px),6vw) min(var(--bottom,80px),7vw); }
   #osm-study #osm-choice h2 { font-size: 5.55vw; }
   #osm-study .statement, #osm-study blockquote { font-size: clamp(28px,2.37vw,34px); }
   #osm-study .performance blockquote { font-size: clamp(32px,3.05vw,44px); }
@@ -238,16 +245,21 @@ html.osm-menu-open { overflow: hidden; }
   #osm-study .grid, #osm-study .bio { row-gap: 32px; grid-template-rows: none; }
   #osm-study .grid > *, #osm-study .bio > :not(.portrait) { grid-column: 1 / -1; grid-row: auto; }
   #osm-study .quotes > .stack, #osm-study .formats figure { grid-column: span 4; }
-  #osm-study .hero { min-height: 74svh; padding: 116px 0 56px; }
+  #osm-study .hero { padding-block: calc(var(--header) + min(56px, 7dvh)) min(56px, 7dvh); align-items: stretch; }
   #osm-study .hero .grid { align-content: space-between; }
   #osm-study .hero p { padding-bottom: 0; max-width: 430px; }
-  #osm-study h1 { font-size: 14vw; }
+  #osm-study h1 { font-size: min(14vw, 18dvh); }
   #osm-study .lead { line-height: 1.35; }
+  /* WebKit needs an explicit track width for aspect-ratio with absolute children. */
+  #osm-study .gathering, #osm-study .odyssey { width: 100%; align-self: start; }
   #osm-study .gathering { aspect-ratio: 648 / 338; }
   #osm-study .odyssey { aspect-ratio: 648 / 264; min-height: 0; }
-  #osm-study .film { height: 100%; top: 0; transform: none; }
-  #osm-study .media-heading p, #osm-study .choice { padding: 0; }
-  #osm-study .site { height: clamp(360px,70svh,540px); }
+  #osm-study .film { height: 130%; }
+  #osm-study .media-heading p { padding: 0; }
+  #osm-study .site:not(:fullscreen) {
+    flex: none; width: calc(100% + 2 * var(--margin)); margin-inline: calc(-1 * var(--margin));
+    height: min(56vh, 520px); height: min(56svh, 520px);
+  }
   #osm-study .bio h2 { margin-bottom: 0; }
   #osm-study .portrait { width: min(100%,536px); }
   #osm-study .contacts { row-gap: 40px; }
@@ -257,18 +269,19 @@ html.osm-menu-open { overflow: hidden; }
   #osm-study .touch-note { display: block; color: var(--muted); }
 }
 @media (hover: none) {
+  #osm-study .cursor-hint { display: none; }
+  #osm-study .swipe-hint { display: inline; }
   #osm-study .frame-actions { position: static; opacity: 1; pointer-events: auto; }
   #osm-study .frame-shell:not(:fullscreen) .frame-actions { display: none; }
 }
 /* Mobile */
 @media (width < 768px) {
-  #osm-study { --cols: 4; --margin: 20px; --gap: 12px; --header: 56px; font-size: 18px; line-height: 1.38; letter-spacing: 0; }
+  #osm-study { --cols: 4; --margin: 20px; --gap: 12px; --header: 56px; --section-pad: 40px; font-size: 18px; line-height: 1.38; letter-spacing: 0; }
   #osm-study .brand { gap: 7px; font-size: 18px; font-weight: 500; line-height: 1; letter-spacing: 0; }
-  #osm-study .hero { min-height: 100vh; min-height: 100svh; padding: calc(var(--header) + 64px) 0 52px; align-items: stretch; }
+  #osm-study .hero { padding-block: calc(var(--header) + min(64px, 8dvh)) min(52px, 6dvh); }
   #osm-study .hero .grid { grid-template-rows: auto auto; gap: 48px; }
   #osm-study h1 { font-size: clamp(43px,calc(17.14vw - 11.85px),95px); line-height: .96; letter-spacing: -.03em; }
   #osm-study .hero p { font-size: 17px; max-width: none; letter-spacing: -.012em; }
-  #osm-study .section { padding-block: 40px; }
   #osm-study .section > .stack, #osm-study .grid, #osm-study .bio { gap: 24px var(--gap); }
   #osm-study #osm-formats > .stack, #osm-study #osm-contacts > .stack, #osm-study .formats, #osm-study .contacts { row-gap: 28px; }
   #osm-study h2 { font-size: 36px; line-height: 1.08; letter-spacing: 0; }
@@ -276,7 +289,9 @@ html.osm-menu-open { overflow: hidden; }
   #osm-study .lead { font-size: 20px; line-height: 1.38; letter-spacing: 0; gap: 16px; }
   #osm-study .gathering { aspect-ratio: 4/3; }
   #osm-study .quote { gap: 10px; }
-  #osm-study .quotes > .stack { gap: 24px; }
+  #osm-study .quotes > .stack { display: contents; }
+  #osm-study .quotes .quote { grid-column: 1 / -1; }
+  #osm-study .quotes .quote:first-child { order: -1; }
   #osm-study blockquote { font-size: 26px; letter-spacing: 0; line-height: 1.19; }
   #osm-study .quote p { font-size: 15px; line-height: 1.35; }
   #osm-study .quote figcaption { font-size: 14px; line-height: 1.35; letter-spacing: 0; }
@@ -338,16 +353,45 @@ html.osm-menu-open { overflow: hidden; }
 @media (width < 360px) {
   #osm-study { --margin: 16px; }
 }
+/* Keep all links reachable on short screens, including landscape phones. */
+@media (width >= 768px) and (height < 740px) {
+  #osm-study #osm-contacts h2 { font-size: min(4.5vw, 9dvh); }
+  #osm-study .telegram { gap: 2dvh; }
+  #osm-study .handle { font-size: min(11.55vw, 20dvh); }
+  #osm-study .contacts, #osm-study #osm-contacts h3 { font-size: clamp(18px, 2.085vw, 4dvh); }
+  #osm-study .contacts .stack { gap: 2dvh; }
+}
+@media (width < 768px) and (height < 660px) {
+  #osm-study .hero .grid { row-gap: 4dvh; }
+  #osm-study h1 { font-size: min(15vw, 16dvh); }
+  #osm-study #osm-contacts > .stack, #osm-study .contacts { row-gap: 3dvh; }
+  #osm-study .contacts { font-size: clamp(15px, 2.85dvh, 18px); line-height: 1.25; }
+  #osm-study .contacts .society, #osm-study #osm-contacts h3 { font-size: clamp(17px, 3.35dvh, 21px); line-height: 1.2; }
+  #osm-study .contacts .stack { gap: 1.4dvh; }
+}
+@media (width >= 560px) and (height < 740px) {
+  #osm-study .contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #osm-study .contacts > .stack { grid-column: auto; }
+}
+@media (width >= 560px) and (height < 530px) {
+  #osm-study .hero { align-items: center; padding-block: var(--header) 0; }
+  #osm-study .hero .grid { grid-template-columns: 62% 1fr; align-items: end; }
+  #osm-study .hero .grid > * { grid-column: auto; }
+  #osm-study h1 { font-size: min(9.6vw, 24dvh); }
+  #osm-study .hero p { font-size: 16px; padding-bottom: 3px; }
+  #osm-study #osm-contacts > .wrap {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: space-between; gap: 12px var(--gap);
+  }
+  #osm-study #osm-contacts h2 { font-size: min(6vw, 10dvh); }
+  #osm-study .telegram { gap: 4px; }
+  #osm-study .handle { font-size: min(8vw, 13dvh); }
+  #osm-study .contacts { grid-column: 1 / -1; font-size: clamp(14px, 2vw, 4.1dvh); line-height: 1.2; }
+  #osm-study .contacts .stack { gap: 1.8dvh; }
+  #osm-study #osm-contacts h3, #osm-study .contacts .society { font-size: clamp(16px, 2.5vw, 5dvh); line-height: 1.2; }
+}
 @media (prefers-reduced-motion: reduce) {
   #osm-study *, #osm-study *::before, #osm-study *::after { transition: none !important; animation: none !important; }
-  #osm-study .film { --drift: 0px !important; }
+  #osm-study .film { height: 100%; --drift: 0px !important; }
 }
-
-
 #osm-study section[tabindex="-1"]:focus { outline: none; }
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
-  #osm-study .photo.in-view img { transform: scale(1.035); transition-duration: 3.4s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #osm-study .photo img { transform: none !important; }
-}
