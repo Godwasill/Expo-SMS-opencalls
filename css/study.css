@@ -92,8 +92,9 @@ html.osm-menu-open { overflow: hidden; }
 }
 #osm-study #osm-contacts > .wrap { justify-content: space-between; }
 
-#osm-study .photo { overflow: hidden; position: relative; background: #dadad7; }
+#osm-study .photo { overflow: hidden; position: relative; }
 #osm-study .photo img { width: 100%; height: 100%; object-fit: cover; }
+#osm-study.mounted .photo:not(.photo-ready) img { visibility: hidden; }
 @keyframes osm-photo-in {
   from { transform: scale(1); }
   to { transform: scale(1.055); }
@@ -139,7 +140,8 @@ html.osm-menu-open { overflow: hidden; }
 }
 #osm-study .frame-actions button:hover { background: var(--red); }
 #osm-study .frame-shell:fullscreen { width: 100%; height: 100%; background: #000; }
-#osm-study .expo, #osm-study .video-slot, #osm-study .comparison .photo { aspect-ratio: 16/9; }
+#osm-study .expo, #osm-study .comparison .photo { aspect-ratio: 16/9; }
+#osm-study .video-slot { aspect-ratio: 1866/926; }
 #osm-study .expo { background: var(--ink); }
 #osm-study .play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; }
 #osm-study .play img { grid-area: 1 / 1; }
@@ -153,17 +155,12 @@ html.osm-menu-open { overflow: hidden; }
 #osm-study .formats h3::before { content: counter(format) ". "; }
 #osm-study :is(.formats,.comparison) figcaption { margin-top: 20px; }
 #osm-study :is(.formats,.comparison) h3 { margin-bottom: 8px; }
-#osm-study .slot, #osm-study .video-slot {
-  display: grid; place-items: center; position: relative; color: var(--muted);
-  text-align: center; font-size: 20px; line-height: 1.3; letter-spacing: -.005em; font-weight: 500;
-}
-#osm-study .slot { aspect-ratio: 4/3; background: white; }
-#osm-study .slot span { padding: 0 18px; }
+#osm-study .slot, #osm-study .video-slot { position: relative; }
+#osm-study .slot { aspect-ratio: 4/3; }
 #osm-study .slot img, #osm-study .video-slot video { position: absolute; inset: 0; width: 100%; height: 100%; }
 #osm-study .statement { max-width: 615px; }
 #osm-study .performance { gap: 56px; }
 #osm-study .performance blockquote { font-size: 44px; line-height: 1.13636; letter-spacing: -.025em; }
-#osm-study .video-slot { background: #dadad7; }
 #osm-study .video-slot video { background: #000; object-fit: contain; }
 #osm-study .practice h3 { margin-bottom: 10px; }
 #osm-study #osm-method h2 { font-size: 54px; line-height: 1.14815; }
@@ -236,7 +233,6 @@ html.osm-menu-open { overflow: hidden; }
   #osm-study #osm-method h2 { font-size: clamp(38px,3.75vw,54px); }
   #osm-study .performance { gap: 4vw; }
   #osm-study .gathering { min-height: 0; }
-  #osm-study .slot { font-size: 17px; }
   #osm-study .contacts a { overflow-wrap: anywhere; }
 }
 /* Tablet */
@@ -306,7 +302,7 @@ html.osm-menu-open { overflow: hidden; }
   #osm-study #osm-media, #osm-study #osm-contacts { background: white; }
   #osm-study .media-figure, #osm-study .frame-meta, #osm-study .hypothesis { gap: 12px; }
   #osm-study .frame-meta { flex-direction: column; }
-  #osm-study .caption, #osm-study .slot, #osm-study .video-slot { font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: 1.38; }
+  #osm-study .caption { font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: 1.38; }
   #osm-study .formats h3::before { content: none; }
   #osm-study :is(.formats,.comparison) figcaption { margin-top: 14px; font-size: 18px; line-height: 1.4; }
   #osm-study .statement { font-size: 24px; line-height: 1.2; letter-spacing: 0; }

@@ -7,7 +7,6 @@
   const config = window.OSM_STUDY_CONFIG || {};
   const site = 'https://sacred-machine-society.org/';
   const expo = 'https://godwasill.github.io/SMS-3d/';
-  const videoName = 'ОСМ - медитация 1.mp4';
   const $ = selector => root.querySelector(selector);
   const $$ = selector => Array.from(root.querySelectorAll(selector));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -40,7 +39,7 @@
       fragment.innerHTML = await response.text();
       const source = fragment.content.querySelector('#osm-study');
       if (!source) throw Error('Нет разметки проекта');
-      source.querySelectorAll('img[src]').forEach(img => { img.src = asset(img.getAttribute('src')); });
+      source.querySelectorAll('img[src], video[src]').forEach(img => { img.src = asset(img.getAttribute('src')); });
       root.replaceChildren(...source.childNodes);
     }
     root.dataset.mounted = 'true';
@@ -54,7 +53,7 @@
     frames();
     navigation();
     artwork();
-    media();
+    wheelInertia();
   }
 
   function frames() {
@@ -266,21 +265,137 @@
     });
   }
 
+  function wheelInertia() {
+    const precise = matchMedia('(hover: hover) and (pointer: fine)');
+    let frame = 0, target = 0, position = 0, last = 0;
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    function tick(now) {
+      const dt = clamp(now - last, 1, 40);
+      last = now;
+      target = clamp(target, 0, Math.max(0, document.documentElement.scrollHeight - innerHeight));
+      // A short time constant preserves trackpad feel and softens wheel steps.
+      position += (target - position) * (1 - Math.exp(-dt / 65));
+      const settled = Math.abs(target - position) < .7;
+      window.scrollTo({top: settled ? target : position, behavior: 'instant'});
+      frame = settled ? 0 : requestAnimationFrame(tick);
+    }
+    function nativeScroll(el) {
+      for (let n = el; n && n !== root; n = n.parentElement) {
+        if (n.matches('video, input, textarea, select, [contenteditable], iframe')) return true;
+        if (n.scrollHeight > n.clientHeight + 1 && /^(auto|scroll)$/.test(getComputedStyle(n).overflowY)) return true;
+      }
+      return false;
+    }
+    root.addEventListener('wheel', event => {
+      if (!precise.matches || motion.matches || event.ctrlKey || event.shiftKey ||
+          event.defaultPrevented || !event.cancelable || !event.deltaY ||
+          Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+          document.documentElement.classList.contains('osm-menu-open') ||
+          document.fullscreenElement || nativeScroll(event.target)) {
+        stop();
+        return;
+      }
+      event.preventDefault();
+      const delta = event.deltaY * (event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1);
+      if (!frame) {
+        position = target = scrollY;
+        last = performance.now();
+      } else if (Math.sign(delta) !== Math.sign(target - position)) {
+        position = target = scrollY;
+      }
+      target = clamp(target + delta, 0, Math.max(0, document.documentElement.scrollHeight - innerHeight));
+      if (!frame) frame = requestAnimationFrame(tick);
+    }, {passive: false});
+    ['pointerdown','touchstart','keydown','hashchange','resize','blur'].forEach(name =>
+      window.addEventListener(name, stop, {passive: true}));
+    motion.addEventListener('change', stop);
+    precise.addEventListener('change', stop);
+    // Anchor navigation, including keyboard activation, retains its native smooth scroll.
+    $('.bar').addEventListener('click', stop, {capture: true});
+  }
+
   function artwork() {
     const mask = $('.odyssey');
     const film = $('.film');
     const bar = $('.bar');
-    let scheduled = false;
+    const photos = $$('.photo').map((node, index) => ({
+      node, index, img: node.querySelector('img'),
+      container: node.closest('[data-photo-row]') || node,
+      started: false, settled: false
+    }));
+    let scheduled = false, activeRows = new Set();
+
+    async function prepare(photo) {
+      if (photo.started) return;
+      photo.started = true;
+      const {node, img} = photo;
+      img.loading = 'eager';
+      try {
+        await img.decode();
+      } catch {
+        // Numbered files may still be replaced with a different image format.
+        if (node.dataset.photo) {
+          const exts = ['webp','png','jpeg','avif','JPG','WEBP','PNG','JPEG','AVIF'];
+          for (const ext of exts) {
+            img.src = asset('assets/exhibition/' + node.dataset.photo + '.' + ext);
+            try { await img.decode(); break; } catch { /* Try the next extension. */ }
+          }
+        }
+      } finally {
+        photo.settled = true;
+        queue();
+      }
+    }
+
+    function updatePhotos(top) {
+      // Recalculate rows from the rendered grid, including the tablet wrap.
+      const rows = [];
+      for (const photo of photos) {
+        const rect = photo.node.getBoundingClientRect();
+        if (!rect.width || !rect.height) continue;
+        let row = rows.find(r => r.container === photo.container && Math.abs(r.top - rect.top) < 1);
+        if (!row) {
+          row = {container: photo.container, top: rect.top, bottom: rect.bottom, photos: []};
+          rows.push(row);
+        }
+        row.photos.push(photo);
+        row.bottom = Math.max(row.bottom, rect.bottom);
+      }
+      const nextRows = new Set(), entering = [];
+      for (const row of rows) {
+        // Request every image of an approaching row together.
+        if (row.top < innerHeight + 800 && row.bottom > -800) row.photos.forEach(prepare);
+        const ready = row.photos.every(photo => photo.settled);
+        const visible = ready && row.top < innerHeight && row.bottom > top;
+        const key = row.photos.map(photo => photo.index).join(',');
+        for (const {node} of row.photos) {
+          node.classList.toggle('photo-ready', ready);
+          if (!visible || !activeRows.has(key)) node.classList.remove('in-view');
+          if (visible && !activeRows.has(key)) entering.push(node);
+        }
+        if (visible) nextRows.add(key);
+      }
+      if (entering.length) {
+        // A regrouped row also restarts all animations on one rendering frame.
+        void root.offsetWidth;
+        entering.forEach(node => node.classList.add('in-view'));
+      }
+      activeRows = nextRows;
+    }
+
     function position() {
       scheduled = false;
+      const top = bar.offsetHeight;
+      updatePhotos(top);
       if (motion.matches) {
         film.style.removeProperty('--drift');
         return;
       }
       const rect = mask.getBoundingClientRect();
-      const top = bar.offsetHeight;
       if (rect.bottom <= top || rect.top >= innerHeight) return;
-      // Use the full visible pass, from the first pixel up to the fixed header.
       const progress = (innerHeight - rect.top) / (innerHeight - top + rect.height);
       const travel = Math.max(0, film.offsetHeight - rect.height - 2);
       film.style.setProperty('--drift', (progress - .5) * travel + 'px');
@@ -289,81 +404,13 @@
       if (!scheduled) requestAnimationFrame(position);
       scheduled = true;
     }
-    window.addEventListener('scroll', queue, {passive:true});
+    window.addEventListener('scroll', queue, {passive: true});
     window.addEventListener('resize', queue);
     motion.addEventListener('change', queue);
     new ResizeObserver(queue).observe($('main'));
     position();
-    // Late-loading photographs start their zoom only once they can be seen.
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting));
-    }, {rootMargin: '-' + bar.offsetHeight + 'px 0px 0px'});
-    $$('.photo').forEach(node => {
-      const img = node.querySelector('img');
-      if (img && !img.complete) img.addEventListener('load', () => observer.observe(node), {once: true});
-      else observer.observe(node);
-    });
   }
 
-  // GitHub Pages has no directory index. Use the public tree only for discovering
-  // optional file names. A static mirror or unavailable API falls back to direct URLs.
-  async function media() {
-    let paths;
-    if (base.hostname === 'godwasill.github.io') {
-      try {
-        const result = await fetch('https://api.github.com/repos/Godwasill/Expo-SMS-opencalls/git/trees/main?recursive=1',
-          {signal: AbortSignal.timeout(3500), credentials:'omit', referrerPolicy:'no-referrer'});
-        if (result.ok) {
-          const listing = await result.json();
-          if (!listing.truncated && Array.isArray(listing.tree)) {
-            paths = listing.tree.filter(f => f.type === 'blob').map(f => f.path);
-          }
-        }
-      } catch { /* Direct loading below. */ }
-    }
-    function photo(slot) {
-      const number = slot.dataset.photo;
-      const prefix = 'assets/exhibition/' + number + '.';
-      const formats = ['jpg','webp','png','jpeg','avif'];
-      const candidates = paths
-        ? formats.map(ext => paths.find(path => path.toLowerCase() === prefix + ext)).filter(Boolean)
-        : formats.map(ext => prefix + ext);
-      if (!candidates.length) return;
-      const img = new Image();
-      img.alt = slot.innerText.replace(/\n/g,' ');
-      img.decoding = 'async';
-      img.onload = () => slot.replaceChildren(img);
-      function attempt() {
-        const path = candidates.shift();
-        if (path) img.src = asset(path);
-      }
-      img.onerror = attempt;
-      attempt();
-    }
-    function video(slot) {
-      const exact = 'assets/video/' + videoName;
-      const path = paths ? paths.find(p => p.normalize().toLowerCase() === exact.toLowerCase()) : exact;
-      if (!path) return;
-      const v = document.createElement('video');
-      v.controls = v.playsInline = true;
-      v.preload = 'metadata';
-      v.setAttribute('aria-label', 'ОСМ — медитация 1');
-      const label = slot.firstElementChild;
-      v.onloadedmetadata = () => { label.hidden = true; v.hidden = false; };
-      v.onerror = () => { v.remove(); label.hidden = false; };
-      v.hidden = true;
-      v.src = asset(path);
-      slot.append(v);
-    }
-    const lazy = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        lazy.unobserve(e.target);
-        if (e.target.dataset.photo) photo(e.target); else video(e.target);
-      }
-    }, {rootMargin: '800px 0px'});
-    $$('[data-photo], .video-slot').forEach(n => lazy.observe(n));
-  }
   mount().catch(error => {
     console.error('ОСМ', error);
     if (!$('#osm-title')) {
